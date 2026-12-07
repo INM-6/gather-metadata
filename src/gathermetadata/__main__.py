@@ -112,6 +112,9 @@ _recordables = {
     "ucc_info-A": "ucc_info -A",
     "modules": "module list",
     "proc-sys-kernel": "bash -c 'cp -r --copy-contents /proc/sys/kernel {outdir}/{name}; chmod -R u+w {outdir}/{name}'",
+    # transparent huge pages: mode (enabled), defrag, khugepaged and per-size
+    # settings, one line "<file>:<value>" each; not covered by sysctl
+    "transparent-hugepage": "grep -r . /sys/kernel/mm/transparent_hugepage",
     "ps-aux": "ps aux",
     "scontrol": "scontrol show jobid ${SLURM_JOBID} -d",
     "mpivars": "mpivars",
