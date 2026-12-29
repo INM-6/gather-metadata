@@ -36,6 +36,7 @@ import logging
 import logging.config
 import os
 import shlex
+import sys
 import time
 from collections.abc import Sequence
 from dataclasses import asdict, dataclass, field
@@ -99,6 +100,11 @@ _recordables = {
     # We should consider putting this into a group of --slow commands.
     # "hwloc-topology": "hwloc-gather-topology {outdir}/hwloc-topology",
     "pip-list": "pip list --format json",
+    "pip-list-verbose": f"{shlex.quote(sys.executable)} -m pip list --verbose --disable-pip-version-check --no-index",
+    "numpy-config": (
+        f"{shlex.quote(sys.executable)} -c "
+        '"import numpy; print(numpy.__version__); numpy.show_config()"'
+    ),
     "lstopo": "lstopo --of ascii {outdir}/{name}",
     "getconf": "getconf -a",
     "ulimit": "ulimit -a",
